@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rover Q · Lunar navigation lab</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="brand"><svg viewBox="0 0 52 48" width="44" aria-hidden="true"><circle cx="25" cy="24" r="16" fill="#ff905c"/><ellipse cx="25" cy="24" rx="27" ry="7" transform="rotate(-32 25 24)" fill="none" stroke="white" stroke-width="2"/></svg>ROVER <b>Q</b></div>
+  <button id="help">Mission guide ↗</button>
+</header>
+<main>
+  <div class="banner">
+    <svg viewBox="0 0 1120 155" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#151c32"/><stop offset=".5" stop-color="#464766"/><stop offset="1" stop-color="#f99564"/></linearGradient>
+        <linearGradient id="sun" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff2bc"/><stop offset="1" stop-color="#ff704e"/></linearGradient>
+        <radialGradient id="haze"><stop stop-color="#ff9966" stop-opacity=".8"/><stop offset="1" stop-color="#ff9966" stop-opacity="0"/></radialGradient>
+        <linearGradient id="shade"><stop stop-color="#141d2d"/><stop offset=".65" stop-color="#131b2b" stop-opacity="0"/></linearGradient>
+        <pattern id="stars" width="179" height="56" patternUnits="userSpaceOnUse"><path d="M14 12h2v2h-2zM72 46h1v1h-1zM152 20h1v1h-1zM110 36h1v1h-1z" fill="#fff"/></pattern>
+      </defs>
+      <path fill="url(#sky)" d="M0 0h1120v155H0z"/>
+      <path fill="url(#stars)" d="M0 0h1120v105H0z"/>
+      <ellipse fill="url(#haze)" cx="860" cy="95" rx="270" ry="148"/>
+      <circle cx="860" cy="94" r="61" fill="url(#sun)"/>
+      <path fill="#a66864" d="M0 50L485 75 554 62 692 100 728 92 738 98 768 88 835 110 955 92 1005 60 1120 82V155H0Z"/>
+      <path fill="#674863" d="M0 120L390 55 471 76 528 37 560 48 592 73 634 83 688 116 789 100 874 117 992 78 1040 83 1120 25V155H0Z"/>
+      <path fill="#e68868" d="M528 37l32 11 32 25 42 10 54 33-64-24-49-12 10-3zM992 78l-26 18 16-6-40 23-52 5z"/>
+      <path fill="#322f49" d="M0 150L472 68 562 106 637 119 689 124 773 112 886 134 972 112 1004 105 1085 50 1120 62V155H0Z"/>
+      <path fill="#181e30" d="M0 155V50L405 74 502 86 615 135 744 126 871 150 982 126 1030 105 1120 85V155Z"/>
+      <path fill="url(#shade)" d="M0 0h1120v155H0z"/>
+    </svg>
+    <div><small>MISSION CONTROL &nbsp; / &nbsp; RL–01</small><h1>Lunar navigation</h1>
+    <span>Teach a rover to find the beacon.</span></div>
+  </div>
+  <article>
+    <section class="terrain">
+      <div class="line"><select id="map" aria-label="Terrain"><option>01 · Ember Ridge</option><option>02 · Rift Valley</option><option>03 · Twin Craters</option></select>
+      <label><input id="arrows" type="checkbox" checked> Policy arrows</label></div>
+      <div id="field">
+        <div id="tiles"></div><svg id="route" viewBox="0 0 110 70" aria-hidden="true"></svg>
+        <svg id="rover" viewBox="0 0 50 50" aria-hidden="true"><g stroke="#101d2d" stroke-width="2">
+          <path fill="#d2e7f0" d="M16 26l3-12h14v12zM5 22h40l-5 13H10z"/>
+          <path stroke="#fff" d="M25 17V9h8"/><path fill="#ff995e" d="M15 8h17v9H15z"/>
+          <path fill="#274355" d="M9 26h32v5H9z"/>
+          <g fill="#0c1624" stroke="#c7d8e9"><circle cx="11" cy="36" r="6"/><circle cx="25" cy="36" r="6"/><circle cx="39" cy="36" r="6"/></g>
+          <circle cx="21" cy="12.5" r="2"/></g></svg>
+      </div>
+      <div class="line sub"><span>Click a tile to add or remove rock.</span><button id="restore">Restore map</button></div>
+    </section>
+    <section class="controls">
+      <div class="line"><h2>Flight computer</h2><small id="state" role="status"></small></div>
+      <div class="metrics">
+        <div>Episodes<b id="episodes"></b></div>
+        <div>Policy steps<b id="steps"></b></div>
+        <div>BFS best<b id="best"></b></div>
+      </div>
+      <div class="chart">
+        <div class="line"><span>Reward trend</span><small id="reward"></small></div>
+        <svg viewBox="0 0 300 72" id="plot" role="img" aria-label="Mean reward per group of up to ten episodes"></svg>
+        <div class="line axis"><span id="first"></span><span id="last"></span></div>
+      </div>
+      <label class="line" for="epsilon">Exploration &nbsp; ε <b id="pct"></b></label>
+      <input id="epsilon" type="range" min="0" max="100" value="22">
+      <div class="actions"><button id="train">▶ Train</button><button id="batch">+100 episodes</button></div>
+      <button id="drive">▷ Run policy</button>
+      <button id="reset">↺ Reset learning</button>
+    </section>
+  </article>
+  <div class="line end"><span id="message" aria-live="polite"></span><a href="https://github.com/danshao8888/rover-q">Source ↗</a></div>
+</main>
+<dialog><form method="dialog"><button>Close ×</button></form><h2>Mission guide</h2>
+<p>Reach the orange flag. The starting terrain loads with 250 training episodes. Reset learning to watch the rover learn from scratch.</p>
+<p>Each step costs 1 point. Hitting rock or an edge costs 3 instead. Reaching the flag earns 30 and ends the episode. A run times out at 308 actions.</p>
+<p>Exploration is the chance of a random action during training. Arrows show the highest-valued action on visited tiles. Run policy turns off exploration and follows those arrows. BFS separately computes the shortest possible route.</p>
+<p>Click tiles to change the terrain. Edits clear the learned table. If the flag is cut off, remove a rock to reopen a path.</p></dialog>
+<script src="model.js"></script><script src="app.js"></script>
+</html>
